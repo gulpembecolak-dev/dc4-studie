@@ -1,0 +1,117 @@
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+.dc4 {
+  --cream: #F3EDE1;
+  --paper: #FCFAF4;
+  --ink: #1B1A17;
+  --red: #D6492F;
+  --blue: #284B8C;
+  --yellow: #E8B23A;
+  --green: #3B7A57;
+}
+
+.dc4.dark {
+  --cream: #1C1917;
+  --paper: #252320;
+  --ink: #EDE7D9;
+}
+
+.dc4 { font-family: 'Spline Sans', sans-serif; color: var(--ink); background: var(--cream); min-height: 100vh; transition: background .2s, color .2s; }
+.dc4 h1, .dc4 h2, .dc4 .disp { font-family: 'Fraunces', serif; }
+.dc4 .wrap { max-width: 760px; margin: 0 auto; padding: 28px 20px 80px; }
+
+/* Box */
+.dc4 .box {
+  background: var(--paper);
+  border: 2.5px solid var(--ink);
+  border-radius: 4px;
+  box-shadow: 5px 5px 0 var(--ink);
+}
+
+/* Chip */
+.dc4 .chip {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  padding: 3px 8px;
+  border: 2px solid var(--ink);
+  border-radius: 3px;
+}
+
+/* Button */
+.dc4 .btn {
+  font-family: 'Spline Sans', sans-serif;
+  font-weight: 600;
+  border: 2.5px solid var(--ink);
+  border-radius: 4px;
+  background: var(--paper);
+  color: var(--ink);
+  padding: 11px 16px;
+  cursor: pointer;
+  transition: transform .07s, box-shadow .07s;
+  box-shadow: 3px 3px 0 var(--ink);
+}
+.dc4 .btn:hover { transform: translate(-1px, -1px); box-shadow: 4px 4px 0 var(--ink); }
+.dc4 .btn:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--ink); }
+.dc4 .btn:disabled { opacity: .5; cursor: default; box-shadow: none; transform: none; }
+
+/* Option button */
+.dc4 .opt {
+  width: 100%;
+  text-align: left;
+  font-family: 'Spline Sans', sans-serif;
+  font-size: 15px;
+  border: 2px solid var(--ink);
+  border-radius: 4px;
+  background: var(--paper);
+  color: var(--ink);
+  padding: 13px 15px;
+  cursor: pointer;
+  margin-bottom: 10px;
+  transition: transform .06s;
+}
+.dc4 .opt:hover:not(:disabled) { transform: translateX(3px); }
+.dc4 .opt:disabled { cursor: default; }
+
+/* Input */
+.dc4 .inp {
+  width: 100%;
+  font-family: 'Spline Sans', sans-serif;
+  font-size: 16px;
+  border: 2.5px solid var(--ink);
+  border-radius: 4px;
+  padding: 12px 14px;
+  background: var(--paper);
+  color: var(--ink);
+  outline: none;
+}
+.dc4 .inp:focus { box-shadow: 3px 3px 0 var(--yellow); }
+
+/* Progress bar */
+.dc4 .bar { height: 8px; background: color-mix(in srgb, var(--ink) 15%, transparent); border: 2px solid var(--ink); border-radius: 99px; overflow: hidden; }
+.dc4 .barfill { height: 100%; background: var(--red); transition: width .3s; }
+
+/* Flip card */
+.dc4 .flip { perspective: 1200px; cursor: pointer; }
+.dc4 .flipinner { position: relative; width: 100%; min-height: 240px; transition: transform .5s; transform-style: preserve-3d; }
+.dc4 .flipped { transform: rotateY(180deg); }
+.dc4 .face { position: absolute; inset: 0; backface-visibility: hidden; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 28px; text-align: center; }
+.dc4 .faceback { transform: rotateY(180deg); }
+
+/* Mode card on Home */
+.dc4 .modecard { cursor: pointer; padding: 22px; display: flex; flex-direction: column; gap: 8px; transition: transform .08s; }
+.dc4 .modecard:hover { transform: translate(-2px, -2px); }
+
+/* Drag handle */
+.drag-handle { cursor: grab; color: var(--ink); opacity: .4; font-size: 18px; line-height: 1; user-select: none; }
+.drag-handle:active { cursor: grabbing; }
+
+/* Sortable item */
+.sort-item { display: flex; align-items: center; gap: 10px; padding: 12px 14px; border: 2px solid var(--ink); border-radius: 4px; background: var(--paper); color: var(--ink); margin-bottom: 10px; font-family: 'Spline Sans', sans-serif; font-size: 15px; }
+.sort-item.dragging { opacity: .4; }
+
+/* Kbd hint */
+.kbd-hint { display: flex; gap: 16px; flex-wrap: wrap; margin-top: 10px; opacity: .55; font-size: 12px; }
+.kbd { display: inline-block; border: 1.5px solid var(--ink); border-radius: 3px; padding: 1px 5px; font-family: monospace; font-size: 11px; }
